@@ -1,0 +1,51 @@
+import React, { useEffect, useState } from 'react';
+
+export const BubbleOrb: React.FC = () => {
+  const [state, setState] = useState<'idle' | 'alert'>('idle');
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  useEffect(() => {
+    if (window.electronAPI && (window.electronAPI as any).onBubbleStateUpdate) {
+      (window.electronAPI as any).onBubbleStateUpdate((newState: 'idle' | 'alert') => {
+        console.log('[Orb UI] Received state change:', newState);
+        setState(newState);
+      });
+    }
+  }, []);
+
+  const speakResponse = (text: string) => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel(); // Clear previous speech
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      
+      utterance.onstart = () => setIsSpeaking(true);
+      utterance.onend = () => setIsSpeaking(false);
+      utterance.onerror = () => setIsSpeaking(false);
+      
+      window.speechSynthesis.speak(utterance);
+    }
+  };
+
+  const handleClick = () => {
+    if (window.electronAPI && (window.electronAPI as any).togglePanel) {
+      (window.electronAPI as any).togglePanel();
+    }
+  };
+
+  return (
+    <div 
+      onClick={handleClick}
+      className={`w-16 h-16 rounded-full flex items-center justify-center cursor-pointer shadow-lg transition-all duration-300 ${
+        isSpeaking 
+          ? 'bg-blue-500 animate-bounce scale-110' 
+          : state === 'alert' 
+            ? 'bg-amber-500 animate-pulse' 
+            : 'bg-white hover:scale-105'
+      }`}
+    >
+      <span className="text-2xl">{isSpeaking ? '🗣️' : '🙂'}</span>
+    </div>
+  );
+};
