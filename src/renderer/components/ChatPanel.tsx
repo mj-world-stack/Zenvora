@@ -209,7 +209,7 @@ export function ChatPanel({ onClose, onOpenSettings }: ChatPanelProps) {
       `}</style>
 
       <div className="cp-head" style={drag}>
-        <span className="cp-title">Circle Bubble</span>
+        <span className="cp-title">Zenvora</span>
         <div className="cp-icons" style={noDrag}>
           <button className="cp-icon" onClick={onOpenSettings} aria-label="Settings">
             <Settings size={16} />
@@ -223,7 +223,7 @@ export function ChatPanel({ onClose, onOpenSettings }: ChatPanelProps) {
       <div style={{ padding: "0 12px", flexShrink: 0 }}><NudgeCard /></div>
       <div className="cp-body">
         {messages.length === 0 && !busy ? (
-          <div className="cp-empty">Ela help cheyyali?</div>
+          <div className="cp-empty">How can I help you today?</div>
         ) : (
           messages.map((m) => (
             <div key={m.id} className={`cp-msg ${m.role}`}>
@@ -251,7 +251,7 @@ export function ChatPanel({ onClose, onOpenSettings }: ChatPanelProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Message Circle Bubble"
+            placeholder="Message Zenvora"
           />
           <button className="cp-icon" onClick={toggleMic} aria-label="Mic" title="Matladu">
             {recording ? <Square size={15} /> : <Mic size={17} />}
